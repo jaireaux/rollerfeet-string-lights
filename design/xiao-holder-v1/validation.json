@@ -1,0 +1,50 @@
+{
+  "cradle": {
+    "solid": true,
+    "volume_mm3": 4174.679656794971,
+    "bounds_mm": [
+      46.0,
+      34.0,
+      30.0
+    ],
+    "vertices": 1048,
+    "triangles": 2120
+  },
+  "retaining-bar": {
+    "solid": true,
+    "volume_mm3": 846.409064234371,
+    "bounds_mm": [
+      29.2,
+      8.0,
+      7.000000000000002
+    ],
+    "vertices": 256,
+    "triangles": 516
+  },
+  "fit-check": {
+    "solid": true,
+    "volume_mm3": 3036.48540600093,
+    "bounds_mm": [
+      46.0,
+      34.0,
+      2.0
+    ],
+    "vertices": 3200,
+    "triangles": 6472
+  },
+  "assembly": {
+    "bar_underside_height_mm": [
+      9,
+      26
+    ],
+    "mount_holes_mm": 2.4,
+    "mount_centers_mm": [
+      40.64,
+      25.4
+    ],
+    "retainer_bolt_holes_mm": 3.4,
+    "slider_clearance_mm": 0.4,
+    "collision_checks": "PASS at 9,18,26mm",
+    "note": "Physical printed fit, socket grip and actual XIAO clearance require operator check."
+  }
+}
