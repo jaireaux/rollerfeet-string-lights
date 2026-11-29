@@ -1,0 +1,42 @@
+{
+  "perf-2.2-posts": {
+    "valid_solid": true,
+    "closed_mesh": true,
+    "volume_mm3": 1526.0849248449135
+  },
+  "perf-cap-A-bore-2.05": {
+    "valid_solid": true,
+    "closed_mesh": true,
+    "volume_mm3": 38.77107997314006
+  },
+  "perf-cap-B-bore-2.15": {
+    "valid_solid": true,
+    "closed_mesh": true,
+    "volume_mm3": 37.6479636721713
+  },
+  "perf-cap-C-bore-2.25": {
+    "valid_solid": true,
+    "closed_mesh": true,
+    "volume_mm3": 36.4549456469951
+  },
+  "carrier-2.6-posts": {
+    "valid_solid": true,
+    "closed_mesh": true,
+    "volume_mm3": 1553.22828537193
+  },
+  "carrier-cap-A-bore-2.45": {
+    "valid_solid": true,
+    "closed_mesh": true,
+    "volume_mm3": 71.65555041363095
+  },
+  "carrier-cap-B-bore-2.55": {
+    "valid_solid": true,
+    "closed_mesh": true,
+    "volume_mm3": 70.25340651150722
+  },
+  "carrier-cap-C-bore-2.65": {
+    "valid_solid": true,
+    "closed_mesh": true,
+    "volume_mm3": 68.78169507321509
+  }
+}
