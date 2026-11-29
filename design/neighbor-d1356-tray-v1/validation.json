@@ -1,0 +1,62 @@
+{
+  "d1356-mounting-tray": {
+    "solid": true,
+    "volume_mm3": 106221.41797288792,
+    "bounds_mm": [
+      159.0,
+      79.5,
+      49.0
+    ],
+    "vertices": 2790,
+    "triangles": 5592
+  },
+  "d1356-perfboard-fit-test": {
+    "solid": true,
+    "volume_mm3": 14635.913199364873,
+    "bounds_mm": [
+      159.0,
+      79.5,
+      8.6
+    ],
+    "vertices": 2712,
+    "triangles": 5428
+  },
+  "design": {
+    "version": "neighbor-d1356-tray-v1",
+    "outer_mm": [
+      159.0,
+      79.5,
+      49.0
+    ],
+    "carrier_board_mm": [
+      90,
+      72.5,
+      1.6
+    ],
+    "carrier_hole_centers_mm": [
+      84,
+      66.5
+    ],
+    "carrier_mount_hole_diameter_mm": 3.2,
+    "carrier_peg_diameter_mm": 2.6,
+    "carrier_pad_diameter_mm": 5.6,
+    "perf_board_mm": [
+      50,
+      70
+    ],
+    "perf_hole_centers_trial_mm": [
+      46,
+      66
+    ],
+    "perf_peg_diameter_mm": 2.2,
+    "board_underside_z_mm": 45,
+    "floor_top_mm": 3,
+    "bare_underside_clearance_mm": 42,
+    "wire_notch_width_mm": 41,
+    "wire_notch_depth_below_boards_mm": 14,
+    "finger_holes_diameter_mm": 22,
+    "fit_test_pad_top_mm": 6,
+    "clearance_checks": "PASS: carrier+perfboard envelopes do not intersect tray; interboard passage unobstructed",
+    "limits": "Manufacturer carrier drawing verified, actual printed fit and perfboard46x66 pattern pending. Corner pads avoid broad underside solder fields; actual solder clearance still requires dry-fit. No lid/weather sealing; no firmware port or live testing."
+  }
+}
