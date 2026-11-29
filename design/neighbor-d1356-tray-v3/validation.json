@@ -1,0 +1,75 @@
+{
+  "tray-v3": {
+    "valid_single_solid": true,
+    "closed_mesh": true,
+    "bounds_mm": [
+      159.0,
+      79.5,
+      51.0
+    ]
+  },
+  "perf-B-cap-1": {
+    "valid_single_solid": true,
+    "closed_mesh": true,
+    "bounds_mm": [
+      3.799999999999999,
+      3.8000000000000114,
+      5.2
+    ]
+  },
+  "perf-B-cap-2": {
+    "valid_single_solid": true,
+    "closed_mesh": true,
+    "bounds_mm": [
+      3.799999999999997,
+      3.8000000000000114,
+      5.2
+    ]
+  },
+  "carrier-A-cap-1": {
+    "valid_single_solid": true,
+    "closed_mesh": true,
+    "bounds_mm": [
+      5.542562584220406,
+      5.599999999999994,
+      5.2
+    ]
+  },
+  "carrier-A-cap-2": {
+    "valid_single_solid": true,
+    "closed_mesh": true,
+    "bounds_mm": [
+      5.542562584220406,
+      5.599999999999994,
+      5.2
+    ]
+  },
+  "design": {
+    "version": "v3",
+    "peg_height_mm": 6,
+    "board_underside_height_mm": 45,
+    "carrier_hole_spacing_mm": [
+      84,
+      66.5
+    ],
+    "perf_hole_spacing_mm": [
+      46,
+      66
+    ],
+    "selected_caps": {
+      "perf_B": {
+        "bore_mm": 2.15,
+        "quantity": 2
+      },
+      "carrier_A": {
+        "bore_mm": 2.45,
+        "quantity": 2
+      }
+    },
+    "board_xy_fit": "Owner confirms fitting plate perfect",
+    "retention_fit": "Owner selects perf medium B and carrier smallest A",
+    "layout": "5 separate parts on one256x256mm plate; no overlap, all z0",
+    "clearance": "42mm floor-to-bare-board clearance, wire notch/finger holes/fuse tie slots retained",
+    "limits": "Full-height tray and installed retention not physically tested; cap friction confirmed on tester only; avoid clamping PCB"
+  }
+}
