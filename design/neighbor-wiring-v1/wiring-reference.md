@@ -1,0 +1,26 @@
+# Neighbor kit — wiring reference
+
+2026-11-30. Companion to the illustrated wiring guide. Actual terminal labels take precedence over simplified component positions. No mains wiring is shown.
+
+## Wiring destinations
+
+| Part | Wiring | Behavior |
+|---|---|---|
+| MODE button | GPIO32 → switch → GND | Short: next animation/local override; hold: rejoin show |
+| LIGHTS button | GPIO33 → switch → GND | Short: logical off/on; hold: cycle brightness |
+| RESET button | EN → switch → GND | Duplicates onboard reset |
+| BOOT button | GPIO0, terminal **0** → switch → GND | Duplicates onboard boot; terminal D0 is different |
+| Green POWER LED | Regulated 5V → 1kΩ → anode; cathode → GND | 5V rail present, not proof firmware is running |
+| Yellow STATUS LED | GPIO25 → 1kΩ → anode; cathode → GND | Proposed steady: coordinated; slow blink: override; fast blink: disconnected |
+| Pixel data | GPIO18 → buffer pin 2; pin 3 → 330Ω → pixel DATA | 10kΩ from pin 2 to GND |
+
+MODE/LIGHTS need internal pull-ups and software debounce; no extra resistors for short internal button wiring. RESET/BOOT work in hardware. Hold BOOT, press/release RESET, then release BOOT to enter download mode. GPIO25/32/33 are planned free assignments; firmware changes remain pending.
+
+All LED legs must be insulated. On common four-leg tactile switches, two legs on each side may already be connected: use a continuity check to choose contacts that join only while pressed. Test LED polarity rather than relying only on lead length of old parts. 1kΩ is a starting brightness value (roughly a few mA); verify visibility with the selected LEDs.
+
+Buffer: pin 14 = 5V, pin 7 = GND, 100nF directly between these pins; channel 1 pin 1 (/OE) = GND. Disable unused channels by taking /OE pins 4,10,13 to 5V; unused input pins 5,9,12 to GND, unused output pins 6,8,11 left unconnected. Fixed-enabled channel may show startup transitions; no glitch-free startup guarantee. This is a wiring reference, not a hole-level solder map; verify package orientation before soldering.
+
+Pixel +12V and its high-current return use insulated wires/distribution that bypass perfboard pads and carrier traces. Only low-current electronics power goes through appropriately rated board terminals. Protect reduced-gauge branches for their wire/connector ratings. Do not feed 12V into 5V/3V3/GPIO pins. Disconnect external 5V before powering from ordinary USB unless power isolation has been verified.
+
+
+The picture is an illustrated overview; use the numbered chip connections above for soldering. First verify component orientation, button contacts, polarity and buck output with power disconnected from the controller. The diagram does not define exact perfboard hole positions.
