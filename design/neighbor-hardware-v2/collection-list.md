@@ -73,3 +73,12 @@ Outside → rigid face washer / adapter → compressed gasket → case wall → 
 A dense, smooth TPU gasket is a reasonable prototype, but printed seams/pores and long-term compression may leak; do not claim an IP rating. Prefer a continuous sheet EPDM/silicone gasket for the final weather seal. Compatible neutral-cure outdoor silicone can be supplementary at fixed seams; do not glue the actuator or rely on sealant as the fastener. Follow the sealant maker's material-compatibility and cure instructions. An unsealed button still admits water through its actuator even if its mounting hole is sealed; use a verified sealed button or suitable boot. Test empty, unpowered enclosure for rain ingress, then dry and inspect before electronics installation. Keep unused holes plugged and necessary cable glands installed.
 
 Weather-sealing sources: [Prusa watertight-print guidance](https://help.prusa3d.com/article/watertight-prints_112324), [APEM sealed momentary pushbuttons](https://www.apem.com/panel-switches/pushbutton-switches/ip-momentary). Adapter construction above is a design recommendation, not a manufacturer-certified assembly.
+
+
+## Selected power-control additions — 2026-11-30
+
+Collect H1 generic Wi-Fi smart switch (AC90–250V50/60Hz,16A label); proposed upstream AC supply control, exact model/inrush compatibility and app/local protocol unverified. No mains wiring shown in existing visual guide.
+
+Collect D3 metal ring/power-symbol button with five-wire harness, markedLED12V. Owner confirms **latching**. Preferred LIGHTS selector replaces the C3 momentary LIGHTS button: maintained pressed=enabled/released=software off after contact verification. MODE remains one momentary C3; RESET/BOOT remain two G5. Delete the old hold-LIGHTS-to-dim action; use web brightness. Firmware must handle maintained input/startup and define web-control precedence.
+
+Owner listings checked in LNM Chrome: B07FVQ2RNN is16mm blue-symbol type; B01L4EAM44 and B01L4EAMYY are WerFamily22mm red/blue ring+symbol types. Photo likely22mm, exact variant not confirmed.22mm specs list25mm head and12V15mA lamp; seller IP67 claim qualified by explicit splash-resistant/not-submersible warning. Verify barrel size, O-ring and actual contacts. Keep rear dry. Lamp separate from3.3V GPIO; never directly connect12V toGPIO. Ring could indicate12V present after lamp verification; green5V and yellowSTATUS remain. Existing visual diagram predates these additions: its momentary LIGHTS illustration is superseded; no smart-switch or12V-ring pinout provided yet.
