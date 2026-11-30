@@ -28,3 +28,15 @@ The picture is an illustrated overview; use the numbered chip connections above 
 ## Latching LIGHTS update — owner confirmed 2026-11-30
 
 The illuminated D3 button replaces the momentary LIGHTS button, not a main power disconnect. It never interrupts supply power in this design. NO/COM/NC and lamp terminals must be identified before wiring; harness colors and physical terminal positions are not established. The illustration shows functional destinations only. The12V ring is a separate, pending lamp circuit; do not connect it toGPIO33 or drive it directly from anyGPIO. Existing green5V POWER and yellowSTATUS indicators remain. No hold-LIGHTS-to-dim gesture; brightness remains in web controls. Maintained physical-switch/web-command precedence still requires firmware design. Smart switch can shut down the whole kit separately; its mains wiring is not shown.
+
+## Five-band resistor colors — 2026-11-30 correction
+
+Owner confirms blue-body five-band resistors. Body color does not set value or tolerance. The diagram uses brown fifth bands as **assumed 1% examples**; verify actual tolerance bands. Read first three digits, multiplier, tolerance, from the end opposite the spaced tolerance band.
+
+| Value | Digit 1 | Digit 2 | Digit 3 | Multiplier | Tolerance example |
+|---|---|---|---|---|---|
+|330Ω|Orange (3)|Orange (3)|Black (0)|Black (×1)|Brown (1%)|
+|1kΩ (two)|Brown (1)|Black (0)|Black (0)|Brown (×10)|Brown (1%)|
+|10kΩ|Brown (1)|Black (0)|Black (0)|Red (×100)|Brown (1%)|
+
+330×1=330Ω;100×10=1000Ω;100×100=10000Ω. This replaces inaccurate decorative resistor bands in earlier generated guide versions. Confirm actual parts with a meter before soldering.
