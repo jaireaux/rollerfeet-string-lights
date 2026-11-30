@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1250" viewBox="0 0 1500 1250"><rect width="1500" height="1250" fill="#f3f5f7"/><style>text{font-family:Arial,sans-serif;fill:#182c3d} .small{font-size:20px} .body{font-size:23px} .title{font-size:31px;font-weight:bold}</style>
+<text x="45" y="55" class="title">NEIGHBOR KIT • FOUR BUTTONS + TWO INDICATORS</text>
+<text x="45" y="88" class="small">Component layout and wiring destinations • 30 Nov 2026 • not to scale</text>
+<rect x="35" y="115" width="1430" height="265" rx="16" fill="#ffffff" stroke="#c6d2dc" stroke-width="2"/>
+<text x="60" y="152" class="title">1   SEPARATE INTERNAL CONTROL PANEL</text>
+<rect x="65" y="175" width="215" height="90" rx="16" fill="#e8eef3" stroke="#c6d2dc" stroke-width="2"/>
+<text x="83" y="214" class="body">MODE</text>
+<text x="75" y="248" class="small">32 → button → GND</text>
+<text x="65" y="299" class="small">Next / hold: rejoin</text>
+<rect x="300" y="175" width="215" height="90" rx="16" fill="#e8eef3" stroke="#c6d2dc" stroke-width="2"/>
+<text x="318" y="214" class="body">LIGHTS</text>
+<text x="310" y="248" class="small">33 → button → GND</text>
+<text x="300" y="299" class="small">Off-on / hold: dim</text>
+<rect x="535" y="175" width="215" height="90" rx="16" fill="#e8eef3" stroke="#c6d2dc" stroke-width="2"/>
+<text x="553" y="214" class="body">RESET</text>
+<text x="545" y="248" class="small">EN → switch → GND</text>
+<text x="535" y="299" class="small">Restart controller</text>
+<rect x="770" y="175" width="215" height="90" rx="16" fill="#e8eef3" stroke="#c6d2dc" stroke-width="2"/>
+<text x="788" y="214" class="body">BOOT</text>
+<text x="780" y="248" class="small">0 → switch → GND</text>
+<text x="770" y="299" class="small">Programming only</text>
+<circle cx="1100" cy="206" r="22" fill="#47b56a" stroke="#263e50" stroke-width="2"/>
+<text x="1055" y="255" class="body">POWER</text>
+<text x="1035" y="290" class="small">5V → 1kΩ → LED</text>
+<text x="1048" y="318" class="small">Cathode → GND</text>
+<circle cx="1310" cy="206" r="22" fill="#f6c449" stroke="#263e50" stroke-width="2"/>
+<text x="1265" y="255" class="body">STATUS</text>
+<text x="1245" y="290" class="small">25 → 1kΩ → LED</text>
+<text x="1258" y="318" class="small">Cathode → GND</text>
+<text x="65" y="352" class="small">All four switches: normally open, momentary. MODE / LIGHTS: internal pull-ups + software debounce.</text>
+<rect x="35" y="400" width="1430" height="575" rx="16" fill="#e8edf2" stroke="#c6d2dc" stroke-width="2"/>
+<text x="60" y="438" class="title">2   EXISTING PRINTED TRAY v3</text>
+<rect x="60" y="460" width="700" height="420" rx="16" fill="#d8eadb" stroke="#648a6b" stroke-width="2"/>
+<text x="85" y="498" class="title">CZH-LABS D-1356 + ESP32</text>
+<text x="85" y="530" class="small">90 × 72.5 mm carrier • corner supports</text>
+<rect x="90" y="555" width="220" height="265" rx="16" fill="#c8d8e5" stroke="#c6d2dc" stroke-width="2"/>
+<text x="110" y="590" class="body">WROOM-32D</text>
+<rect x="115" y="610" width="165" height="82" rx="16" fill="#b6c4ce" stroke="#c6d2dc" stroke-width="2"/>
+<text x="128" y="657" class="body">ESP32</text>
+<text x="110" y="755" class="small">Micro-USB access</text>
+<rect x="335" y="555" width="395" height="260" rx="16" fill="#fff" stroke="#c6d2dc" stroke-width="2"/>
+<text x="350" y="590" class="small">18 → buffer input (pixel data)</text>
+<text x="350" y="629" class="small">25 → status LED resistor</text>
+<text x="350" y="668" class="small">32 / 33 → MODE / LIGHTS</text>
+<text x="350" y="707" class="small">EN / 0 → RESET / BOOT</text>
+<text x="350" y="746" class="small">5V ← buck output</text>
+<text x="350" y="785" class="small">GND ↔ common ground</text>
+<text x="85" y="854" class="small">Keep PCB antenna and USB access clear.</text>
+<rect x="805" y="460" width="635" height="420" rx="16" fill="#efe0b9" stroke="#a48b51" stroke-width="2"/>
+<text x="830" y="498" class="title">50 × 70 mm PERFBOARD</text>
+<rect x="830" y="525" width="275" height="115" rx="16" fill="#add4ea" stroke="#c6d2dc" stroke-width="2"/>
+<text x="850" y="562" class="body">LM2596 BUCK</text>
+<text x="850" y="595" class="small">12V in → measured 5V out</text>
+<text x="850" y="622" class="small">Insulating spacers / screws</text>
+<rect x="1130" y="525" width="285" height="115" rx="16" fill="#fff" stroke="#c6d2dc" stroke-width="2"/>
+<text x="1145" y="561" class="small">LOW-CURRENT TERMINALS</text>
+<text x="1145" y="595" class="small">12V / GND in</text>
+<text x="1145" y="622" class="small">5V / GND out</text>
+<rect x="830" y="665" width="275" height="120" rx="16" fill="#c8d8e5" stroke="#c6d2dc" stroke-width="2"/>
+<text x="845" y="702" class="body">74AHCT125N + socket</text>
+<text x="845" y="738" class="small">100nF beside pins 14 / 7</text>
+<text x="845" y="770" class="small">10kΩ: input → GND</text>
+<rect x="1130" y="665" width="285" height="120" rx="16" fill="#fff" stroke="#c6d2dc" stroke-width="2"/>
+<text x="1145" y="700" class="small">330Ω: buffer → DATA</text>
+<text x="1145" y="737" class="small">2 × 1kΩ LED resistors</text>
+<text x="1145" y="772" class="small">Insulated panel leads</text>
+<text x="830" y="825" class="small">GPIO18 → buffer → 330Ω → pixel DATA</text>
+<text x="830" y="855" class="small">Buffer powered by 5V • all grounds common</text>
+<path d="M760 705 L805 705" fill="none" stroke="#526d82" stroke-width="4"/>
+<text x="595" y="922" class="small">Interboard wires pass through existing open-top notch</text>
+<text x="60" y="953" class="small">Fuse holder secured below carrier with ties; lift carrier to service. Keep panel leads clear of caps.</text>
+<rect x="35" y="995" width="1430" height="205" rx="16" fill="#fff" stroke="#c6d2dc" stroke-width="2"/>
+<text x="60" y="1035" class="title">3   POWER PATH — HIGH CURRENT BYPASSES BOTH BOARDS</text>
+<text x="60" y="1080" class="body">12V PSU → correctly sized fuse → insulated power wiring → pixel +12V</text>
+<text x="60" y="1117" class="body">PSU GND → pixel GND + buck GND + controller GND</text>
+<text x="60" y="1154" class="small">Buck input branches from protected 12V distribution; size protection for every wire / connector.</text>
+<text x="60" y="1183" class="small">Existing 20A fuse is NOT automatically the right value. Verify load, cable ratings and fuse-holder fit.</text>
+<text x="45" y="1230" class="small">Planned GPIO assignments / animation controls require firmware work. No tray CAD or production firmware changed.</text>
+</svg>
