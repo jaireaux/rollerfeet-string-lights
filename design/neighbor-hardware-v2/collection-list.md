@@ -1,6 +1,6 @@
 # Neighbor kit collection list — 2026-11-30
 
-Current design: ESP32-WROOM-32D on CZH-LABS D-1356 v1.0 carrier, one 50×70mm perfboard, tray v3 with four selected retaining caps, four buttons and two LEDs. This supersedes older XIAO and 20A-power-supply collection plans for this kit. Inventory presence does not mean packed, reserved or tested.
+Current design: ESP32-WROOM-32D on CZH-LABS D-1356 v1.0 carrier, one 50×70mm perfboard, tray v3 with four selected retaining caps, four buttons and two LEDs. Layout revision: two large side-mounted buttons, two small perfboard service buttons. This supersedes older XIAO and 20A-power-supply collection plans for this kit. Inventory presence does not mean packed, reserved or tested.
 
 ![Hardware layout](hardware-layout.png)
 
@@ -12,7 +12,8 @@ Current design: ESP32-WROOM-32D on CZH-LABS D-1356 v1.0 carrier, one 50×70mm pe
 | 1 | 50×70mm perfboard | B1; owner-confirmed 46×66mm mounting-hole spacing |
 | 1 | LM2596 buck converter | C10; set and measure 5.0V before connecting electronics |
 | 1 | 100nF ceramic capacitor, marked 104 | G1, G-A top compartment 2; five seen; voltage rating unrecorded, verify suitable for 5V |
-| 4 | Normally-open momentary buttons | G5, G-A top 4; stock present, remaining count pending. A1/A2/C3 panel alternatives: confirm momentary contacts. No latching switches. |
+| 2 | Large normally-open momentary buttons for MODE / LIGHTS | C3, existing stock. Test the two selected switches individually; only two samples confirmed NO, the whole group is not classified. |
+| 2 | Small tactile buttons for RESET / BOOT | G5, G-A top 4; quantity to confirm. Solder to perfboard with room to operate both together. |
 | 1 each | Green and yellow discrete LEDs | G3, G-A top 1; colors and remaining counts to verify. Yellow substitutes for suggested amber. |
 | 1 | 12V/30A supply, owner model YK-360-12 | Existing SJHPRMXF supply, Amazon B09V7XF3Y6; actual dimensions still to verify |
 | 1 | Insulated inline blade-fuse holder | Owner-confirmed, presently 20A fuse; dimensions/current/wire ratings to verify |
@@ -23,11 +24,11 @@ Current design: ESP32-WROOM-32D on CZH-LABS D-1356 v1.0 carrier, one 50×70mm pe
 
 - [ ] 1 × **74AHCT125N** DIP-14 buffer (not 74HC595 or a generic HC substitute).
 - [ ] 1 × DIP-14 socket, 7.62mm row spacing.
-- [ ] **1 × 330Ω** fixed resistor, pixel data series resistor.
-- [ ] **1 × 10kΩ** fixed resistor, buffer input pull-down.
-- [ ] **2 × 1kΩ** fixed resistors, one per indicator LED. Ordinary 1/4W resistors are sufficient.
-- [ ] Confirm **four** working momentary switches and **one green + one yellow LED** in G5/G3. Factory pack quantities are not current stock counts.
-- [ ] Internal panel / mounting brackets, LED bezels, insulated detachable leads and labels. G5 tactiles need mechanical support; outdoor-accessible parts require suitable weather sealing. No new panel CAD yet.
+- [ ] **1 × 330Ω** fixed resistor, pixel data series resistor — B3 label seen; collect and verify.
+- [ ] **1 × 10kΩ** fixed resistor, buffer input pull-down — B3 label seen; collect and verify.
+- [ ] **2 × 1kΩ** fixed resistors, one per indicator LED — B3 label seen; confirm at least two remain. Ordinary 1/4W resistors are sufficient.
+- [ ] Collect **two C3 large buttons**, **two G5 small buttons**, and **one green + one yellow LED** from G3. Verify contact behavior and remaining counts.
+- [ ] Side-wall button adapters if gland holes are oversized: rigid PETG face washer and backing washer with a compressed TPU gasket (sheet EPDM/silicone preferred for dependable sealing). Confirm hole diameter, wall thickness, button barrel diameter/thread length and bezel dimensions before CAD. LED bezels, insulated detachable leads and labels also needed. No adapter CAD yet.
 - [ ] Buck insulating spacers/fasteners, insulated terminal distribution, heat-shrink, cable ties and strain relief.
 - [ ] Correctly sized main/branch fuses and spares; additional holders as required by distribution design. Existing 20A fuse is not automatically suitable.
 - [ ] Micro-USB **data** cable; connector/data capability of existing E10 cable unconfirmed.
@@ -36,7 +37,7 @@ Current design: ESP32-WROOM-32D on CZH-LABS D-1356 v1.0 carrier, one 50×70mm pe
 - [ ] Appropriate AC cord/strain relief, protective earth connection, terminal covers and mounting hardware; final mains assembly by a competent person.
 - [ ] Suitable external power cable, connector pairs, sealed splices/gel boxes, end termination and mounting clips. Ratings and lengths depend on installation.
 
-ELEGOO manifest lists 120 resistors, but no fixed values or remaining quantities are positively inventoried. Do not check off the four resistors above until identified. G4's 10k trimmer is not the fixed 10k resistor on this list.
+B3 is now confirmed as a repurposed resistor/passives box. Labels include 330, 1K and 10K; needed values are present in the photographed assortment, but individual resistance, count and condition remain to verify. The old connector-box manifest is not its current contents. G4's 10k trimmer is not the fixed 10k resistor.
 
 ## Wiring destinations
 
@@ -60,6 +61,15 @@ Pixel +12V and its high-current return use insulated wires/distribution that byp
 
 ## Layout and validation limits
 
-Perfboard holds buck, socketed buffer, bypass capacitor, four resistors and low-current terminals. Buttons and LED bodies mount on a separate internal panel, away from antenna, USB, retaining caps and fuse service access. The existing 50×25×24mm fuse-body reserve below the carrier is unchanged; actual fuse holder fit is pending. Arrangement is conceptual and must be dry-fitted with actual module and terminal footprints before soldering. No firmware, electrical bench test, physical panel design or new tray geometry is delivered by this revision.
+Perfboard holds buck, socketed buffer, bypass capacitor, four resistors and low-current terminals. Large MODE and LIGHTS buttons mount on the case side, potentially using existing gland holes. Small RESET and BOOT tactiles mount on the perfboard near an accessible edge so both can be operated together; final component footprints must be dry-fitted. LED mounting positions remain to choose. Keep all controls clear of antenna, USB, retaining caps and fuse service access. The existing 50×25×24mm fuse-body reserve below the carrier is unchanged; actual fuse holder fit is pending. Arrangement is conceptual and must be dry-fitted with actual module and terminal footprints before soldering. No firmware, electrical bench test, physical panel design or new tray geometry is delivered by this revision.
 
 Sources: [Espressif ESP32-DevKitC guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html), [TI SN74AHCT125 datasheet](https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf), [D-1356 carrier drawing](https://www.czh-labs.com/tmp/madeimg/datasheet/d-1356.pdf). Inventory read 2026-11-30 from retained Spare-Electronics-Inventory text.
+
+
+## Oversized gland-hole sealing concept — 2026-11-30
+
+Outside → rigid face washer / adapter → compressed gasket → case wall → rigid backing washer → button retaining nut. Center the button barrel through this stack; its bezel and supplied seal must seal against the adapter too. The adapter spans the oversized hole, the backing washer supports pressing loads, and a locating shoulder can keep the assembly centered. Preserve enough button thread engagement and stay within its specified mounting thickness. TPU alone is not the preferred load-bearing flange.
+
+A dense, smooth TPU gasket is a reasonable prototype, but printed seams/pores and long-term compression may leak; do not claim an IP rating. Prefer a continuous sheet EPDM/silicone gasket for the final weather seal. Compatible neutral-cure outdoor silicone can be supplementary at fixed seams; do not glue the actuator or rely on sealant as the fastener. Follow the sealant maker's material-compatibility and cure instructions. An unsealed button still admits water through its actuator even if its mounting hole is sealed; use a verified sealed button or suitable boot. Test empty, unpowered enclosure for rain ingress, then dry and inspect before electronics installation. Keep unused holes plugged and necessary cable glands installed.
+
+Weather-sealing sources: [Prusa watertight-print guidance](https://help.prusa3d.com/article/watertight-prints_112324), [APEM sealed momentary pushbuttons](https://www.apem.com/panel-switches/pushbutton-switches/ip-momentary). Adapter construction above is a design recommendation, not a manufacturer-certified assembly.

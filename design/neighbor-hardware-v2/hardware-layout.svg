@@ -2,32 +2,26 @@
 <text x="45" y="55" class="title">NEIGHBOR KIT • FOUR BUTTONS + TWO INDICATORS</text>
 <text x="45" y="88" class="small">Component layout and wiring destinations • 30 Nov 2026 • not to scale</text>
 <rect x="35" y="115" width="1430" height="265" rx="16" fill="#ffffff" stroke="#c6d2dc" stroke-width="2"/>
-<text x="60" y="152" class="title">1   SEPARATE INTERNAL CONTROL PANEL</text>
-<rect x="65" y="175" width="215" height="90" rx="16" fill="#e8eef3" stroke="#c6d2dc" stroke-width="2"/>
-<text x="83" y="214" class="body">MODE</text>
-<text x="75" y="248" class="small">32 → button → GND</text>
-<text x="65" y="299" class="small">Next / hold: rejoin</text>
-<rect x="300" y="175" width="215" height="90" rx="16" fill="#e8eef3" stroke="#c6d2dc" stroke-width="2"/>
-<text x="318" y="214" class="body">LIGHTS</text>
-<text x="310" y="248" class="small">33 → button → GND</text>
-<text x="300" y="299" class="small">Off-on / hold: dim</text>
-<rect x="535" y="175" width="215" height="90" rx="16" fill="#e8eef3" stroke="#c6d2dc" stroke-width="2"/>
-<text x="553" y="214" class="body">RESET</text>
-<text x="545" y="248" class="small">EN → switch → GND</text>
-<text x="535" y="299" class="small">Restart controller</text>
-<rect x="770" y="175" width="215" height="90" rx="16" fill="#e8eef3" stroke="#c6d2dc" stroke-width="2"/>
-<text x="788" y="214" class="body">BOOT</text>
-<text x="780" y="248" class="small">0 → switch → GND</text>
-<text x="770" y="299" class="small">Programming only</text>
-<circle cx="1100" cy="206" r="22" fill="#47b56a" stroke="#263e50" stroke-width="2"/>
-<text x="1055" y="255" class="body">POWER</text>
-<text x="1035" y="290" class="small">5V → 1kΩ → LED</text>
-<text x="1048" y="318" class="small">Cathode → GND</text>
-<circle cx="1310" cy="206" r="22" fill="#f6c449" stroke="#263e50" stroke-width="2"/>
-<text x="1265" y="255" class="body">STATUS</text>
-<text x="1245" y="290" class="small">25 → 1kΩ → LED</text>
-<text x="1258" y="318" class="small">Cathode → GND</text>
-<text x="65" y="352" class="small">All four switches: normally open, momentary. MODE / LIGHTS: internal pull-ups + software debounce.</text>
+<text x="60" y="152" class="title">1   LARGE MODE / LIGHTS BUTTONS ON CASE SIDE</text>
+<rect x="60" y="174" width="675" height="150" rx="16" fill="#e8eef3" stroke="#c6d2dc" stroke-width="2"/>
+<text x="80" y="205" class="small">CASE SIDE WALL • gland-hole positions to measure</text>
+<circle cx="140" cy="244" r="22" fill="#c4d5e2" stroke="#526d82" stroke-width="3"/>
+<text x="178" y="250" class="body">MODE</text>
+<text x="100" y="286" class="small">GPIO32 → GND</text>
+<text x="100" y="312" class="small">Next / hold: rejoin</text>
+<circle cx="445" cy="244" r="22" fill="#c4d5e2" stroke="#526d82" stroke-width="3"/>
+<text x="483" y="250" class="body">LIGHTS</text>
+<text x="405" y="286" class="small">GPIO33 → GND</text>
+<text x="405" y="312" class="small">Off-on / hold: dim</text>
+<circle cx="910" cy="206" r="22" fill="#47b56a" stroke="#263e50" stroke-width="2"/>
+<text x="865" y="255" class="body">POWER</text>
+<text x="845" y="290" class="small">5V → 1kΩ → LED</text>
+<text x="858" y="318" class="small">Cathode → GND</text>
+<circle cx="1230" cy="206" r="22" fill="#f6c449" stroke="#263e50" stroke-width="2"/>
+<text x="1185" y="255" class="body">STATUS</text>
+<text x="1165" y="290" class="small">25 → 1kΩ → LED</text>
+<text x="1178" y="318" class="small">Cathode → GND</text>
+<text x="65" y="352" class="small">C3: select two individually tested momentary NO buttons. LED mounting positions still to choose.</text>
 <rect x="35" y="400" width="1430" height="575" rx="16" fill="#e8edf2" stroke="#c6d2dc" stroke-width="2"/>
 <text x="60" y="438" class="title">2   EXISTING PRINTED TRAY v3</text>
 <rect x="60" y="460" width="700" height="420" rx="16" fill="#d8eadb" stroke="#648a6b" stroke-width="2"/>
@@ -46,7 +40,7 @@
 <text x="350" y="746" class="small">5V ← buck output</text>
 <text x="350" y="785" class="small">GND ↔ common ground</text>
 <text x="85" y="854" class="small">Keep PCB antenna and USB access clear.</text>
-<rect x="805" y="460" width="635" height="420" rx="16" fill="#efe0b9" stroke="#a48b51" stroke-width="2"/>
+<rect x="805" y="460" width="635" height="440" rx="16" fill="#efe0b9" stroke="#a48b51" stroke-width="2"/>
 <text x="830" y="498" class="title">50 × 70 mm PERFBOARD</text>
 <rect x="830" y="525" width="275" height="115" rx="16" fill="#add4ea" stroke="#c6d2dc" stroke-width="2"/>
 <text x="850" y="562" class="body">LM2596 BUCK</text>
@@ -64,11 +58,18 @@
 <text x="1145" y="700" class="small">330Ω: buffer → DATA</text>
 <text x="1145" y="737" class="small">2 × 1kΩ LED resistors</text>
 <text x="1145" y="772" class="small">Insulated panel leads</text>
-<text x="830" y="825" class="small">GPIO18 → buffer → 330Ω → pixel DATA</text>
-<text x="830" y="855" class="small">Buffer powered by 5V • all grounds common</text>
+<rect x="830" y="800" width="275" height="75" rx="16" fill="#fff" stroke="#c6d2dc" stroke-width="2"/>
+<circle cx="852" cy="825" r="10" fill="#526d82"/>
+<text x="873" y="832" class="small">RESET</text>
+<text x="840" y="861" class="small">EN → button → GND</text>
+<rect x="1130" y="800" width="275" height="75" rx="16" fill="#fff" stroke="#c6d2dc" stroke-width="2"/>
+<circle cx="1152" cy="825" r="10" fill="#526d82"/>
+<text x="1173" y="832" class="small">BOOT</text>
+<text x="1140" y="861" class="small">0 → button → GND</text>
+<text x="830" y="892" class="small">G5 small buttons on perfboard, reachable together</text>
 <path d="M760 705 L805 705" fill="none" stroke="#526d82" stroke-width="4"/>
-<text x="595" y="922" class="small">Interboard wires pass through existing open-top notch</text>
-<text x="60" y="953" class="small">Fuse holder secured below carrier with ties; lift carrier to service. Keep panel leads clear of caps.</text>
+<text x="595" y="932" class="small">Interboard wires pass through existing open-top notch</text>
+<text x="60" y="953" class="small">Fuse holder secured below carrier with ties; lift carrier to service. Keep side-button leads clear of caps.</text>
 <rect x="35" y="995" width="1430" height="205" rx="16" fill="#fff" stroke="#c6d2dc" stroke-width="2"/>
 <text x="60" y="1035" class="title">3   POWER PATH — HIGH CURRENT BYPASSES BOTH BOARDS</text>
 <text x="60" y="1080" class="body">12V PSU → correctly sized fuse → insulated power wiring → pixel +12V</text>
