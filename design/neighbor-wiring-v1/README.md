@@ -11,3 +11,5 @@ Resistors:330Ω orange-orange-black-black-brown;1kΩ brown-black-black-brown-bro
 LIGHTS is maintained, software off with ESP32 powered; actual COM/NO and lamp terminals need identification.12V ring separate/pending. MODE momentary. Firmware support pending. No mains wiring or hole-by-hole solder plan.
 
 Editable source:precise-wiring-guide.svg. Regenerate using build_precise_guide.py then rsvg-convert. Check actual parts, polarity, contacts and measured5V before assembly. No new tray geometry.
+
+Photo update: section4 adds the upper3-position pixel output and lower2-position12V input blocks. Positions match photo IMG_7185.HEIC; signal assignments proposed, hidden wiring not verified. Insulated current-rated underside wires carry pixel power; terminal ratings still pending.

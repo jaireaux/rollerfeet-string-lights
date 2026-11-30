@@ -40,3 +40,17 @@ Owner confirms blue-body five-band resistors. Body color does not set value or t
 |10kΩ|Brown (1)|Black (0)|Black (0)|Red (×100)|Brown (1%)|
 
 330×1=330Ω;100×10=1000Ω;100×100=10000Ω. This replaces inaccurate decorative resistor bands in earlier generated guide versions. Confirm actual parts with a meter before soldering.
+
+## Blue screw-terminal blocks — photo IMG_7185.HEIC, 2026-11-30
+
+Owner photo shows3-position block above2-position block beside the indicator LEDs. Proposed assignment with screws facing you as photographed, top to bottom:
+
+| Block | Position | Signal | Connections |
+|---|---|---|---|
+|3-position (upper)|Top|+12V|Protected distribution to pixel +12V|
+|3-position (upper)|Middle|GND|Common ground to pixel GND|
+|3-position (upper)|Bottom|DATA|Buffer pin3 through330Ω to pixel DATA input|
+|2-position (lower)|Top|+12V IN|PSU through appropriate fuse, to distribution and buck IN+|
+|2-position (lower)|Bottom|GND IN|PSU GND, to common ground and buck IN−|
+
+Assignment is proposed, not inferred from hidden underside joints. Confirm what is already soldered before attaching power. Link protected+12V andGND input/output and buck branch using suitably rated insulated wires underneath; high-current pixel path must bypass perfboard copper pads. Terminal current/voltage/wire-size ratings are not established from photo. Match fuse and wiring to weakest relevant rating; add suitably sized buck-branch protection if reduced-gauge wiring needs it. Do not assume these small terminals can carry20A or30A. Screw clamp entries accept stripped conductor, not insulation; leave no exposed copper. Existing image shows no bufferIC installed; no claim electrical assembly is complete or tested.

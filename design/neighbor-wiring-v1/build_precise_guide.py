@@ -1,7 +1,7 @@
 from pathlib import Path
 from html import escape
 p=Path(__file__).resolve().parent
-s=['<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2200" viewBox="0 0 1600 2200"><defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#9de1ff"/><stop offset=".45" stop-color="#38a9ef"/><stop offset="1" stop-color="#1772bd"/></linearGradient></defs><rect width="1600" height="2200" fill="#f3f6fa"/><style>text{font-family:Arial,sans-serif;fill:#152d43}.t{font-size:38px;font-weight:700}.h{font-size:29px;font-weight:700}.b{font-size:24px}.sm{font-size:21px}.white{fill:white}</style>']
+s=['<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2860" viewBox="0 0 1600 2860"><defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#9de1ff"/><stop offset=".45" stop-color="#38a9ef"/><stop offset="1" stop-color="#1772bd"/></linearGradient></defs><rect width="1600" height="2860" fill="#f3f6fa"/><style>text{font-family:Arial,sans-serif;fill:#152d43}.t{font-size:38px;font-weight:700}.h{font-size:29px;font-weight:700}.b{font-size:24px}.sm{font-size:21px}.white{fill:white}</style>']
 def box(x,y,w,h,fill='#fff',stroke='#b8cad9',r=16):s.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}" stroke-width="2"/>')
 def txt(x,y,t,c='b',fill=None):s.append(f'<text x="{x}" y="{y}" class="{c}"'+(f' style="fill:{fill}"' if fill else '')+'>'+escape(t)+'</text>')
 def circle(x,y,r,fill,stroke='#526678'):s.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="{stroke}" stroke-width="2"/>')
@@ -22,7 +22,7 @@ for yy in range(250,325,15):
 terminal(90,373,'+12V');terminal(206,373,'GND')
 box(345,205,150,70,'#303e4a');txt(375,247,'FUSE','b','#fff');wire([(90,373),(90,310),(320,310),(320,240),(345,240)],red)
 wire([(495,240),(550,240),(550,192),(1460,192),(1460,235)],red);circle(550,240,8,red)
-box(1250,235,270,95,'#e1eddc');txt(1270,274,'12V PIXEL STRING','b');txt(1270,308,'+12V  /  GND','sm')
+box(1250,235,270,95,'#e1eddc');txt(1270,274,'PIXELS VIA 3-POSITION','sm');txt(1270,308,'+12V / GND (see section 4)','sm')
 wire([(206,373),(206,439),(1460,439),(1460,330)],black)
 box(600,245,315,175,'#b5d8ee');txt(625,278,'LM2596 BUCK','h');circle(750,340,34,'#555f69');box(835,295,38,30,'#2874ba');txt(612,310,'IN+','sm');txt(612,389,'IN−','sm');txt(840,350,'OUT+','sm');txt(840,398,'OUT−','sm')
 wire([(550,240),(550,302),(600,302)],red);wire([(540,439),(540,382),(600,382)],black);circle(540,439,7,black)
@@ -42,7 +42,7 @@ for i in range(7):
  txt(577,yy+7,str(i+1),'sm','#fff');txt(653,yy+7,str(14-i),'sm','#fff')
 # actual used pin wiring, routes avoid shared crossings
 wire([(548,815),(450,815),(450,720),(75,720)],green);txt(60,693,'ESP32 terminal 18','b')
-wire([(548,855),(350,855)],data);resistor(130,825,'330Ω');wire([(130,855),(75,855)],data);txt(65,905,'330Ω → pixel DATA','b')
+wire([(548,855),(350,855)],data);resistor(130,825,'330Ω');wire([(130,855),(75,855)],data);txt(65,905,'330Ω → 3-position DATA','b')
 wire([(450,815),(450,940),(350,940)],green);circle(450,815,7,green);resistor(130,910,'10kΩ');wire([(130,940),(75,940),(75,1110),(450,1110),(450,1015),(548,1015)],black);txt(80,1002,'10kΩ: input → GND','sm')
 wire([(548,775),(505,775),(505,1090),(450,1090)],black);circle(450,1090,6,black)
 wire([(702,775),(815,775)],orange);txt(705,748,'+5V','sm')
@@ -69,4 +69,30 @@ box(25,1810,1550,365);txt(48,1854,'FIVE-BAND COLOR REFERENCE — brown last band
 for yy,val,label in [(1900,'330Ω','330Ω: orange / orange / black / black / brown'),(1980,'1kΩ','1kΩ: brown / black / black / brown / brown'),(2060,'10kΩ','10kΩ: brown / black / black / red / brown')]:
  resistor(50,yy-35,val,1.35);txt(395,yy+10,label,'h')
 txt(55,2150,'Blue body does not determine tolerance. Read toward the spaced fifth band; verify actual parts.','sm')
+box(25,2195,1550,635);txt(48,2238,'4  BLUE SCREW TERMINALS — MATCHING YOUR PHOTO','h')
+txt(48,2274,'Proposed labels: 3-position above 2-position, screws facing you as in the photo.','b')
+def blueblock(x,y,labels):
+ box(x,y,150,len(labels)*65,'#2378ca','#15568e',5)
+ for i,label in enumerate(labels):
+  yy=y+32+i*65
+  circle(x+48,yy,20,'#ccd4da');wire([(x+35,yy+10),(x+61,yy-10)],'#56616a',4)
+  txt(x+82,yy+8,str(i+1),'b','#fff')
+blueblock(600,2310,['+12V','GND','DATA']);txt(600,2300,'3-POSITION: PIXEL OUTPUT','sm')
+for i,(left,right,col) in enumerate([
+ ('From protected +12V distribution','To pixel +12V',red),
+ ('From common GND distribution','To pixel GND',black),
+ ('From buffer pin 3 through 330Ω','To pixel DATA input',data)]):
+ yy=2342+i*65
+ wire([(535,yy),(600,yy)],col);wire([(750,yy),(835,yy)],col)
+ txt(55,yy+8,left,'b');txt(850,yy+8,right,'b')
+blueblock(600,2550,['+12V','GND']);txt(600,2540,'2-POSITION: POWER INPUT','sm')
+for i,(left,right,col) in enumerate([
+ ('PSU +12V through suitable fuse','+12V distribution + buck IN+',red),
+ ('PSU GND','Common GND + buck IN−',black)]):
+ yy=2582+i*65
+ wire([(535,yy),(600,yy)],col);wire([(750,yy),(835,yy)],col)
+ txt(55,yy+8,left,'b');txt(850,yy+8,right,'b')
+txt(55,2734,'Join the +12V and GND paths with suitably sized insulated wires BELOW the board.','b')
+txt(55,2772,'Do not carry pixel current through perfboard pads. Terminal current / wire ratings still need checking.','sm')
+txt(55,2805,'Terminal order is a proposed assignment, not a reading of existing solder joints. Check before connecting.','sm')
 s.append('</svg>');(p/'precise-wiring-guide.svg').write_text('\n'.join(s))
