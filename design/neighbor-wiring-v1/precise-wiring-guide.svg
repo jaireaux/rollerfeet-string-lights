@@ -505,8 +505,8 @@
 <circle cx="95" cy="1508" r="29" fill="#c3cbd2" stroke="#526678" stroke-width="2"/>
 <circle cx="95" cy="1508" r="21" fill="#2e9de2" stroke="#526678" stroke-width="2"/>
 <text x="137" y="1495" class="b">LIGHTS — latching</text>
-<text x="137" y="1531" class="sm">COM → GND; NO → GPIO33</text>
-<text x="137" y="1565" class="sm">NC unused; verify actual terminals</text>
+<text x="137" y="1531" class="sm">3 → GND; 4 → GPIO33</text>
+<text x="137" y="1565" class="sm">1–2 unused; verify 3–4 with meter</text>
 <text x="70" y="1617" class="b">Pressed ON / released OFF</text>
 <text x="70" y="1650" class="sm">12V ring wiring pending — separate from GPIO</text>
 <rect x="560" y="1325" width="370" height="350" rx="16" fill="#f1e4c5" stroke="#b8cad9" stroke-width="2"/>

@@ -56,7 +56,7 @@ for i,t in enumerate(['4, 10, 13 → 5V','5, 9, 12 → GND','6, 8, 11 → leave 
 box(25,1260,1550,530);txt(48,1302,'3  BUTTONS + INDICATORS','h')
 box(50,1325,490,350,'#ecf1f6');txt(70,1361,'CASE SIDE','h')
 circle(95,1410,24,'#3d8ac9');txt(137,1403,'MODE — momentary','b');txt(137,1440,'Contacts: GPIO32 ↔ GND','sm')
-circle(95,1508,29,'#c3cbd2');circle(95,1508,21,'#2e9de2');txt(137,1495,'LIGHTS — latching','b');txt(137,1531,'COM → GND; NO → GPIO33','sm');txt(137,1565,'NC unused; verify actual terminals','sm');txt(70,1617,'Pressed ON / released OFF','b');txt(70,1650,'12V ring wiring pending — separate from GPIO','sm')
+circle(95,1508,29,'#c3cbd2');circle(95,1508,21,'#2e9de2');txt(137,1495,'LIGHTS — latching','b');txt(137,1531,'3 → GND; 4 → GPIO33','sm');txt(137,1565,'1–2 unused; verify 3–4 with meter','sm');txt(70,1617,'Pressed ON / released OFF','b');txt(70,1650,'12V ring wiring pending — separate from GPIO','sm')
 box(560,1325,370,350,'#f1e4c5');txt(580,1361,'SMALL PERFBOARD BUTTONS','sm')
 for yy,label,dest in [(1430,'RESET','EN ↔ GND'),(1550,'BOOT','0 ↔ GND (NOT D0)')]:
  box(590,yy-30,60,60,'#c2cad0');circle(620,yy,18,'#394b58');txt(675,yy-4,label,'b');txt(675,yy+28,dest,'sm')

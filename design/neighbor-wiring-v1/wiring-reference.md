@@ -7,7 +7,7 @@
 | Part | Wiring | Behavior |
 |---|---|---|
 | MODE button | GPIO32 → switch → GND | Short: next animation/local override; hold: rejoin show |
-| Illuminated latching LIGHTS button | GPIO33 → verified NO contact; verified COM → GND; NC unused | Maintained pressed: lights enabled; released: software off. ESP32 stays powered. |
+| Illuminated latching LIGHTS button | GPIO33 → terminal4; terminal3 → GND; marked1–2 pair unused; confirm3–4 continuity | Maintained pressed: lights enabled; released: software off. ESP32 stays powered. |
 | RESET button | EN → switch → GND | Duplicates onboard reset |
 | BOOT button | GPIO0, terminal **0** → switch → GND | Duplicates onboard boot; terminal D0 is different |
 | Green POWER LED | Regulated 5V → 1kΩ → anode; cathode → GND | 5V rail present, not proof firmware is running |
@@ -27,7 +27,7 @@ The picture is an illustrated overview; use the numbered chip connections above 
 
 ## Latching LIGHTS update — owner confirmed 2026-11-30
 
-The illuminated D3 button replaces the momentary LIGHTS button, not a main power disconnect. It never interrupts supply power in this design. NO/COM/NC and lamp terminals must be identified before wiring; harness colors and physical terminal positions are not established. The illustration shows functional destinations only. The12V ring is a separate, pending lamp circuit; do not connect it toGPIO33 or drive it directly from anyGPIO. Existing green5V POWER and yellowSTATUS indicators remain. No hold-LIGHTS-to-dim gesture; brightness remains in web controls. Maintained physical-switch/web-command precedence still requires firmware design. Smart switch can shut down the whole kit separately; its mains wiring is not shown.
+The illuminated D3 button replaces the momentary LIGHTS button, not a main power disconnect. It never interrupts supply power in this design. Use marked3–4 NO pair, continuity-check first; lamp polarity follows actual+/− markings; harness colors and physical terminal positions are not established. The illustration shows functional destinations only. The12V ring is a separate, pending lamp circuit; do not connect it toGPIO33 or drive it directly from anyGPIO. Existing green5V POWER and yellowSTATUS indicators remain. No hold-LIGHTS-to-dim gesture; brightness remains in web controls. Maintained physical-switch/web-command precedence still requires firmware design. Smart switch can shut down the whole kit separately; its mains wiring is not shown.
 
 ## Five-band resistor colors — 2026-11-30 correction
 
@@ -54,3 +54,7 @@ Owner photo shows3-position block above2-position block beside the indicator LED
 |2-position (lower)|Bottom|GND IN|PSU GND, to common ground and buck IN−|
 
 Assignment is proposed, not inferred from hidden underside joints. Confirm what is already soldered before attaching power. Link protected+12V andGND input/output and buck branch using suitably rated insulated wires underneath; high-current pixel path must bypass perfboard copper pads. Terminal current/voltage/wire-size ratings are not established from photo. Match fuse and wiring to weakest relevant rating; add suitably sized buck-branch protection if reduced-gauge wiring needs it. Do not assume these small terminals can carry20A or30A. Screw clamp entries accept stripped conductor, not insulation; leave no exposed copper. Existing image shows no bufferIC installed; no claim electrical assembly is complete or tested.
+
+## Close-up correction — 2026-12-01
+
+IMG_7194/7195/7196 show labeled contact pairs1–2 NC and3–4 NO. Use3→GND,4→GPIO33 (either order electrically equivalent). Verify3–4 open released/closed latched. Do not search for aCOM terminal based on earlier generic SPDT assumption. Any earlier COM/NO wording is superseded. LED+/− are separately marked; wire positions/colors and complete harness mapping still not established. Lamp12V only, neverGPIO. Exact terminal grouping remains subject to meter verification, not a completed test.
