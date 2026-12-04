@@ -33,8 +33,8 @@ def request(url, authorization, payload=None, form=False):
 def run(config):
     cloud = config['relay_url']
     parsed = urllib.parse.urlparse(cloud)
-    if parsed.scheme != 'https' or parsed.hostname != 'rollerfeet.com':
-        raise ValueError('Relay must use HTTPS on rollerfeet.com')
+    if parsed.scheme != 'https' or parsed.hostname not in ('rollerfeet.com', 'graves.rollerfeet.com'):
+        raise ValueError('Relay must use HTTPS on rollerfeet.com or graves.rollerfeet.com')
     controller = config['controller_url'].rstrip('/')
     controller_auth = 'Basic ' + base64.b64encode(('admin:' + config['controller_password']).encode()).decode()
     cloud_auth = 'Bearer ' + config['bridge_token']
