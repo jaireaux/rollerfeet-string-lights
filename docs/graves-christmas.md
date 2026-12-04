@@ -16,13 +16,13 @@ Build: `python3 tools/embed_web.py --graves`, then Arduino CLI compile with FQBN
 
 ## Website and relay
 
-Requested destination: `https://graves.rollerfeet.com/`. **Subdomain creation, document-root mapping, and HTTPS activation remain pending IONOS account sign-in.** Use the existing IONOS webspace directory `/homepages/10/d87402808/htdocs/graves`; do not point it to the original `/lights` directory.
+Requested destination: `https://graves.rollerfeet.com/`. **Active and verified over HTTPS on December 3, 2026.** Use the existing IONOS webspace directory `/homepages/10/d87402808/htdocs/graves`; do not point it to the original `/lights` directory.
 
 Working interim URL: `https://rollerfeet.com/graves/`. Source `web/graves/index.html`; embedded local page is generated into the neighbor sketch. The UI detects the Graves hostname or the `/graves` path.
 
 IONOS: independent `graves/api.php`, `.htaccess`, and protected `graves/private/` with unique bridge token and separate admin password. API is shared source `remote/api.php`. Public visitors may select an animation or Next; power, brightness and scheduling require admin login. Private config and state URLs returned HTTP403. Local controller APIs require its OTA password.
 
-LNM: separate user service `graves-lights-bridge.service`, enabled at boot, script `~/.local/share/graves-lights/bridge.py`, private mode600 config `~/.config/graves-lights/bridge-config.json`. It currently polls `https://rollerfeet.com/graves/api.php` and bench controller `http://192.168.68.90`. After the subdomain serves HTTPS correctly, change only this service's relay URL to `https://graves.rollerfeet.com/api.php` and restart it. `remote/bridge.py` allows HTTPS only on the two exact Rollerfeet hosts. No new inbound home-network ports were opened. The original service/site/device were not redeployed.
+LNM: separate user service `graves-lights-bridge.service`, enabled at boot, script `~/.local/share/graves-lights/bridge.py`, private mode600 config `~/.config/graves-lights/bridge-config.json`. It polls `https://graves.rollerfeet.com/api.php` and bench controller `http://192.168.68.90`. The separate service was restarted after the new HTTPS address was verified. `remote/bridge.py` allows HTTPS only on the two exact Rollerfeet hosts. No new inbound home-network ports were opened. The original service/site/device were not redeployed.
 
 Local private admin access note: repository `runtime/graves/web-access.txt` (mode600, ignored). Keep this outside published files. Never copy `runtime`, private config, or credential headers as part of a public deployment. When moving the controller to a different network, provision Wi-Fi and confirm the relay can reach it; present verification covers the bench network.
 
