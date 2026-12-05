@@ -10,7 +10,7 @@ Default: all six effects, 180 seconds each, web brightness 100% with FastLED out
 
 Effects in API order: Christmas Glow (red/green breathing), Winter Tide (blue/white waves), Peppermint (red/white bands), Shooting Stars (gold trails on blue), Twinkling Tree (evergreen with white twinkles and red ornaments), Golden Glow (warm gold shimmer). Preview playlist contains Twinkling Tree and Golden Glow.
 
-Hostname remains `neighbor-pixels.local`; bench address `192.168.68.90`. Original installation remains `holiday-lights` at a different address. Private Wi-Fi and OTA headers are ignored; never retain firmware binaries or those headers in public repositories.
+Hostname remains `neighbor-pixels.local`; bench address initially `192.168.68.90`, changed by DHCP to `192.168.68.87` on December 4. Original installation remains `holiday-lights` at a different address. Private Wi-Fi and OTA headers are ignored; never retain firmware binaries or those headers in public repositories.
 
 Build: `python3 tools/embed_web.py --graves`, then Arduino CLI compile with FQBN above. Upload application binary over authenticated ArduinoOTA to the confirmed neighbor hostname/address. Do not upload the original XIAO build or use its partition configuration.
 
@@ -22,7 +22,7 @@ Working interim URL: `https://rollerfeet.com/graves/`. Source `web/graves/index.
 
 IONOS: independent `graves/api.php`, `.htaccess`, and protected `graves/private/` with unique bridge token and separate admin password. API is shared source `remote/api.php`. Public visitors may select an animation or Next; power, brightness and scheduling require admin login. Private config and state URLs returned HTTP403. Local controller APIs require its OTA password.
 
-LNM: separate user service `graves-lights-bridge.service`, enabled at boot, script `~/.local/share/graves-lights/bridge.py`, private mode600 config `~/.config/graves-lights/bridge-config.json`. It polls `https://graves.rollerfeet.com/api.php` and bench controller `http://192.168.68.90`. The separate service was restarted after the new HTTPS address was verified. `remote/bridge.py` allows HTTPS only on the two exact Rollerfeet hosts. No new inbound home-network ports were opened. The original service/site/device were not redeployed.
+LNM: separate user service `graves-lights-bridge.service`, enabled at boot, script `~/.local/share/graves-lights/bridge.py`, private mode600 config `~/.config/graves-lights/bridge-config.json`. It polls `https://graves.rollerfeet.com/api.php` and controller `http://neighbor-pixels.local` (changed from a fixed IP on December 4 after DHCP reassignment caused an offline report). The separate service was restarted after the new HTTPS address was verified. `remote/bridge.py` allows HTTPS only on the two exact Rollerfeet hosts. No new inbound home-network ports were opened. The original service/site/device were not redeployed.
 
 Local private admin access note: repository `runtime/graves/web-access.txt` (mode600, ignored). Keep this outside published files. Never copy `runtime`, private config, or credential headers as part of a public deployment. When moving the controller to a different network, provision Wi-Fi and confirm the relay can reach it; present verification covers the bench network.
 
