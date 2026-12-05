@@ -4,6 +4,7 @@
 #include "animation_clock.h"
 #include "ota_service.h"
 #include "light_control.h"
+#include "cloud_relay.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -171,6 +172,7 @@ void setup() {
   Serial.println(selectedAnimation().name);
   setStatusFrameCallback(refreshStatusFrame);
   beginNetworkUpdates();
+  beginCloudRelay();
 }
 
 void loop() {
@@ -192,6 +194,7 @@ void loop() {
   if (takeAnimationRestartRequest()) animationClock.start(now);
   if (!networkUpdateBusy()) updateAnimation(now);
   refreshStatusFrame(now); // Status changes are independent of animation cadence.
+  serviceCloudRelay(now);
 }
 
 void updateAnimation(uint32_t now) {

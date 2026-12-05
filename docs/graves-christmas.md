@@ -38,3 +38,16 @@ Local private admin access note: repository `runtime/graves/web-access.txt` (mod
 - Browser inspection: Christmas page online with six effects; visual confirmation of physical LED colors remains with the installer.
 
 Physical power injection bench results before animation deployment: end voltage at 25/50/100% full-white test was 11.90/11.52/11.29V with injection between strings2 and3. The injection connection was described as temporary; these measurements do not establish permanent connector sealing or branch-fuse sizing.
+
+
+## Direct HTTPS firmware (1.1.0)
+
+Implementation prepared December 4, 2026; hardware deployment and end-to-end verification pending controller power restoration.
+
+The Graves ESP32 can report directly to `https://graves.rollerfeet.com/api.php?action=bridge`; LNM is no longer needed once deployed and verified. The existing PHP protocol and separate Graves token are reused. Outbound HTTPS polls run in a FreeRTOS worker every two seconds after a successful request, five seconds after a failed request. Immutable snapshots and bounded command/ack queues keep firmware state and FastLED calls on the main loop. Web latency does not block animations or buttons. State older than two seconds is not sent; commands delayed on the device more than ten seconds are rejected. The cloud still claims commands once and expires unconfirmed requests. A repeated command ID returns its previous result without applying it twice.
+
+`relay_secrets.h` is a private, ignored header containing `SECRET_RELAY_TOKEN`. The example has an empty token and disables direct reporting. The firmware validates the server hostname and certificate chain against the USERTrust RSA root from the local trusted CA store (expires2038), and waits for asynchronous SNTP time before HTTPS. It does not follow redirects or permit insecure TLS. Responses are capped at2047 bytes. `/status` adds cloud_enabled, cloud_online, cloud_http and free_heap for diagnosis. Local HTTP controls and ArduinoOTA remain available on the LAN.
+
+Cutover: confirm neighbor identity and old firmware; stop only graves-lights-bridge.service; upload 1.1.0; check device cloud_http200/cloud_online and a fresh website report; test a real website command with that service stopped; then disable that service at boot. Keep its private configuration for rollback. The house controller/service are separate and unchanged.
+
+Wi-Fi onboarding choice: add neighbors’ network details before installation. Existing primary and optional secondary profiles remain supported. Provision a2.4GHz SSID/password in the private headers; no new phone setup portal is included. Do not publish credential headers or compiled binaries.

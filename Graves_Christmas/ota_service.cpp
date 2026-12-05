@@ -7,6 +7,7 @@
 #include "ota_service.h"
 #include "light_control.h"
 #include "web_app.h"
+#include "cloud_relay.h"
 #if __has_include("arduino_secrets.h")
 #include "arduino_secrets.h"
 #else
@@ -48,6 +49,10 @@ void sendStatus() {
   body += ready ? "true" : "false";
   body += ",\"updating\":";
   body += updating ? "true" : "false";
+  body += ",\"cloud_enabled\":"; body += cloudRelayEnabled()?"true":"false";
+  body += ",\"cloud_online\":"; body += cloudRelayOnline(millis())?"true":"false";
+  body += ",\"cloud_http\":"; body += cloudRelayHttpStatus();
+  body += ",\"free_heap\":"; body += ESP.getFreeHeap();
   body += "}";
   statusServer.sendHeader("Cache-Control", "no-store");
   statusServer.send(200, "application/json", body);

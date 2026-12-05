@@ -20,3 +20,4 @@ __pycache__/
 
 # Operator-specific spatial layout; retain privately on LNM/Drive.
 **/spatial_map.h
+**/relay_secrets.h
